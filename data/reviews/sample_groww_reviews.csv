@@ -1,0 +1,38 @@
+app_package,rating,title,text,date
+com.nextbillion.groww,2,KYC stuck for 4 days,"Uploaded Aadhaar and PAN thrice. KYC still shows pending and support only says wait 24-48 hrs. No real status update in the app.",2026-12-08
+com.nextbillion.groww,1,Verification never completes,"Identity verification has been stuck on pending for almost a week. I cannot start SIPs until this clears and there is no ETA.",2026-12-05
+com.nextbillion.groww,2,Aadhaar keeps getting rejected,"Document upload for KYC rejected my Aadhaar photo twice with no reason. Just says try again. Very frustrating.",2026-11-28
+com.nextbillion.groww,3,KYC took forever,"Account open was quick but KYC took much longer than the app promised. Finally approved after 5 days.",2026-11-20
+com.nextbillion.groww,1,App crashes on KYC camera,"Unable to finish KYC on Android. Every time I open the document camera step the app freezes and closes.",2026-11-12
+com.nextbillion.groww,2,UPI money reversed,"Tried to add money via UPI three times during market hours. Amount got debited from bank then reversed with no clear reason in Groww.",2026-12-09
+com.nextbillion.groww,1,Bank linking for SIP autopay,"Bank linking fails every time I try to set up autopay for SIPs. Error is generic and retry does nothing.",2026-12-01
+com.nextbillion.groww,2,Charges not matching,"Deposit went through but the charges shown on screen did not match what was deducted. Please make fees clearer before confirming.",2026-11-22
+com.nextbillion.groww,3,Slow add funds confirmation,"Adding funds usually works but confirmation takes too long during market hours. I am never sure if the balance updated.",2026-11-15
+com.nextbillion.groww,2,UPI timeout confusion,"UPI payment timed out and the app left me hanging. Had to check bank SMS to know whether money was added or not.",2026-10-30
+com.nextbillion.groww,4,Smooth signup,"Signup was smooth and I started investing the same day. Onboarding tips for first-time mutual fund buyers were helpful.",2026-12-07
+com.nextbillion.groww,2,Too many steps for new users,"First-time onboarding has too many screens before I can even see my portfolio. Feels like a maze for beginners.",2026-11-25
+com.nextbillion.groww,1,OTP loop on account creation,"Account creation keeps asking for the same details again after OTP. Had to restart signup twice.",2026-11-10
+com.nextbillion.groww,3,MF discovery hard to find,"Onboarding is better than last year but mutual fund discovery still feels buried under stocks and IPO banners.",2026-10-28
+com.nextbillion.groww,2,Portfolio day change confusing,"Holdings view does not clearly show day change versus overall returns. I keep opening statements to double-check.",2026-12-06
+com.nextbillion.groww,1,Statement totals wrong,"Monthly statement totals do not match what I see on the portfolio screen. P&L numbers look off for two funds.",2026-11-30
+com.nextbillion.groww,3,PDF statement hard to read,"Exporting statements works but the PDF layout is hard to scan. Totals are buried and holdings wrap badly on phone.",2026-11-18
+com.nextbillion.groww,2,NAV and units unclear,"Mutual fund units and NAV history are hard to interpret for a beginner. A simple explainer next to holdings would help.",2026-11-05
+com.nextbillion.groww,4,Charts look better now,"Recent portfolio charts are clearer than last month. Still wish statements highlighted total invested vs current value upfront.",2026-10-22
+com.nextbillion.groww,1,Withdrawal pending no ETA,"Withdrawal has been pending for 3 days with no ETA. Balance is blocked and support chat only sends canned replies.",2026-12-10
+com.nextbillion.groww,2,Payout slower than promised,"Bank payout from selling shares took longer than the timeline shown in the app. Money finally arrived after T+2 slipped.",2026-12-03
+com.nextbillion.groww,1,Silent withdrawal failure,"Withdrawal failed silently and I only found out after contacting support. Please show the failure reason in the app.",2026-11-27
+com.nextbillion.groww,2,MF redeem status sparse,"Redeeming mutual funds is slow and status updates are sparse. I should not need to refresh every hour to know if cash-out started.",2026-11-14
+com.nextbillion.groww,3,Cash-out tracking painful,"Cash-out completed eventually but tracking the request was painful. Need clearer stages from initiated to bank credited.",2026-10-25
+com.nextbillion.groww,5,Best app for SIPs,"Clean UI and easy SIPs. Using Groww for stocks and mutual funds daily. Please keep improving KYC speed though.",2026-12-04
+com.nextbillion.groww,4,Good for first-time investors,"Helpful for first-time investors. Learning tools are nice though payments need better reliability during peak hours.",2026-11-21
+com.nextbillion.groww,2,Orders page freezes,"App freezes on the orders page during peak market hours. Had to force close twice today before placing a trade.",2026-11-08
+com.nextbillion.groww,5,Love it with emojis,"Love this app so much 😍 for SIPs and stocks every month. Keep going Groww! 🚀",2026-12-09
+com.nextbillion.groww,4,Emoji heavy,"Really good investing app 💰 for beginners and the charts are clear now ✨",2026-12-08
+com.nextbillion.groww,1,Too short,Bad app,2026-12-07
+com.nextbillion.groww,2,Short again,Not working,2026-12-06
+com.nextbillion.groww,1,Hindi review,"यह ऐप ठीक है लेकिन केवाईसी बहुत धीमा है और सपोर्ट जवाब नहीं देता।",2026-12-05
+com.nextbillion.groww,2,Tamil review,"ஆப் நன்றாக உள்ளது ஆனால் பணம் எடுப்பது மிகவும் மெதுவாக இருக்கிறது.",2026-12-04
+com.nextbillion.groww,1,,,2026-12-02
+com.nextbillion.groww,3,IPO apply okay,"IPO apply flow is fine overall but the final confirmation message could be clearer about allotment vs application status.",2026-10-18
+com.other.app,1,Wrong app,This row should be filtered out by package id.,2026-12-01
+com.nextbillion.groww,2,Old complaint,This review is outside the default lookback window and should be dropped.,2026-08-01

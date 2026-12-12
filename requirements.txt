@@ -1,0 +1,2 @@
+# Groww Weekly Review Pulse
+groq>=0.11.0
