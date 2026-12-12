@@ -14,11 +14,15 @@ The deliver module tries these names (first match wins):
 | --- | --- | --- | --- |
 | `google-docs`, `docs` | `create_document`, `docs_create`, `create_doc` | `title`, `content` (also sent as `body` / `text`) | `id` / `doc_id` and ideally `url` / `doc_url` |
 
+**Production server:** [azuretest051/MCP-Server](https://github.com/azuretest051/MCP-Server) on Vercel (`mcpserver_01`) exposes `create_document` (plus `/invoke` bridge).
+
 ### Gmail
 
 | Server aliases | Tool aliases | Arguments | Expected result |
 | --- | --- | --- | --- |
 | `gmail`, `google-gmail` | `create_draft`, `gmail_create_draft`, `drafts_create` | `to`, `subject`, `body` (`send: false`) | `id` / `draft_id`; must **not** send |
+
+**Production server:** same MCP — use `create_draft` (never `send_email` for pulse delivery).
 
 **Hard rule:** Gmail step creates a **draft only**. Never auto-send.
 
