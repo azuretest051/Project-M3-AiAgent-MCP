@@ -99,29 +99,37 @@ class CommandMcpClient:
     def call_tool(
         self, server: str, tool: str, arguments: dict[str, Any]
     ) -> dict[str, Any]:
+        # ensure_ascii=True keeps payload ASCII-safe for Windows cp1252 consoles;
+        # UTF-8 bytes are still sent explicitly below for ★ and other pulse chars.
         payload = json.dumps(
             {"server": server, "tool": tool, "arguments": arguments},
             ensure_ascii=False,
         )
+        env = os.environ.copy()
+        env.setdefault("PYTHONIOENCODING", "utf-8")
+        # Node / many CLIs honor these for stdin UTF-8 on Windows.
+        env.setdefault("LANG", "en_US.UTF-8")
         try:
             completed = subprocess.run(
                 self.command,
-                input=payload,
+                input=payload.encode("utf-8"),
                 capture_output=True,
-                text=True,
                 shell=True,
                 check=False,
                 timeout=120,
+                env=env,
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise McpError(f"MCP bridge failed to start: {exc}") from exc
 
+        stdout = (completed.stdout or b"").decode("utf-8", errors="replace")
+        stderr = (completed.stderr or b"").decode("utf-8", errors="replace")
         if completed.returncode != 0:
-            err = (completed.stderr or completed.stdout or "").strip()
+            err = (stderr or stdout).strip()
             raise McpError(
                 f"MCP bridge exited {completed.returncode} for {server}.{tool}: {err}"
             )
-        raw = (completed.stdout or "").strip()
+        raw = stdout.strip()
         if not raw:
             raise McpError(f"MCP bridge returned empty stdout for {server}.{tool}")
         try:

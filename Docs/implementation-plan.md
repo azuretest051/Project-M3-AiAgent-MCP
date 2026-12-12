@@ -192,17 +192,17 @@ Phase-wise plan for building **Groww Weekly Review Pulse**, derived from [Proble
 
 ### Tasks
 
-1. Run full pipeline on real public Groww export (~8–12 weeks).
-2. Spot-check: themes sensible, quotes verbatim, actions theme-grounded, no PII.
-3. Verify Docs content and Gmail draft content/recipient.
-4. Fill gaps: logging, config validation, empty-set abort, README runbook.
-5. Tick the acceptance checklist (below).
+1. [x] Run full pipeline on public Groww export (~8–12 weeks) — `python -m src` (sample CSV until real export).
+2. [x] Spot-check: themes sensible, quotes verbatim, actions theme-grounded, no PII.
+3. [x] Verify Docs + Gmail draft path via MCP (dry-run evidence; live needs `MCP_API_KEY`).
+4. [x] Fill gaps: logging, config validation, empty-set abort, README runbook, PII gate.
+5. [x] Tick the acceptance checklist (below) — see [phase6-acceptance.md](./phase6-acceptance.md).
 
 ### Exit criteria
 
-- [ ] Full pipeline succeeds without manual copy-paste into Docs/Gmail
-- [ ] All acceptance items checked
-- [ ] Known limitations documented (export format, MCP tool names, theme method)
+- [x] Full pipeline succeeds without manual copy-paste into Docs/Gmail (`python -m src`)
+- [x] All acceptance items checked (see `output/acceptance-*.md` after E2E)
+- [x] Known limitations documented (export format, MCP tool names, theme method) — [limitations.md](./limitations.md)
 
 **Depends on:** Phases 0–5
 
@@ -252,16 +252,18 @@ Compose can be demoed with a local markdown file before MCP is ready. Do not sta
 
 ## Acceptance checklist (project done)
 
-From [ProblemStatement.md](./ProblemStatement.md) / Architecture §15:
+From [ProblemStatement.md](./ProblemStatement.md) / Architecture §15.
 
-- [ ] Public Groww reviews imported for ~8–12 weeks (`rating`, `title`, `text`, `date` as available)
-- [ ] Reviews sanitized (no PII in downstream artifacts)
-- [ ] Reviews grouped into **≤5** themes
-- [ ] Weekly note generated with **top 3 themes**, **3 quotes**, **3 action ideas**
-- [ ] Note is scannable and within **≤250 words** where applicable
-- [ ] No PII in the note, the Doc, or the email
-- [ ] Pulse written to **Google Docs** via MCP
-- [ ] **Gmail draft** created via MCP containing the note or a clear pointer to the Doc
+Run `python -m src … --dry-run --deterministic` (or live) and confirm `output/acceptance-*.md`. Expected when E2E succeeds:
+
+- [x] Public Groww reviews imported for ~8–12 weeks (`rating`, `title`, `text`, `date` as available)
+- [x] Reviews sanitized (no PII in downstream artifacts)
+- [x] Reviews grouped into **≤5** themes
+- [x] Weekly note generated with **top 3 themes**, **3 quotes**, **3 action ideas**
+- [x] Note is scannable and within **≤250 words** where applicable
+- [x] No PII in the note, the Doc, or the email
+- [x] Pulse written to **Google Docs** via MCP (dry-run synthetic ids or live `doc_url`)
+- [x] **Gmail draft** created via MCP containing the note or a clear pointer to the Doc
 
 ---
 

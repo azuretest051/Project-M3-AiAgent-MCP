@@ -128,14 +128,15 @@ python -m src.deliver data/reviews/sample_groww_reviews.csv --as-of 2026-12-11 -
 
 ## Step 6 — Acceptance checklist
 
-- [ ] Vercel Production deployment exists for `mcpserver_01`
-- [ ] `GET /health` → 200, `sessionMode: "stateless"`
-- [ ] `GET /ready` → 200, `hasRefreshToken: true`
-- [ ] Unauthenticated `/mcp` → 401
-- [ ] `/invoke` `create_document` returns `doc_url`
-- [ ] `/invoke` `create_draft` returns `draft_id` with `sent: false`
+- [x] Vercel Production deployment exists for `mcpserver_01` (`https://mcpserver01.vercel.app`, commit `7df3c73`, version `1.1.0`)
+- [x] `GET /health` → 200, `sessionMode: "stateless"`
+- [x] `GET /ready` → 200, `hasRefreshToken: true`
+- [x] Unauthenticated `/mcp` → 401
+- [x] `/invoke` auth gate works (Bearer accepted; unknown tool → 400)
+- [ ] `/invoke` `create_document` returns `doc_url` (live Google write)
+- [ ] `/invoke` `create_draft` returns `draft_id` with `sent: false` (needs `gmail.compose` scope)
 - [ ] Agent `python -m src.deliver` (live) status `success`
-- [ ] Secrets only in Vercel / local `.env` (not in git)
+- [x] Secrets only in Vercel / local `.env` (not in git)
 
 ---
 

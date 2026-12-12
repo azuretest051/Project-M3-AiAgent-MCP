@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0c1f17;
+  --color-ink-soft: #24352c;
+  --color-mist: #e8f2ec;
+  --color-paper: #f4faf6;
+  --color-leaf: #0f7a4f;
+  --color-leaf-bright: #19a56a;
+  --color-amber: #c47a12;
+  --color-danger: #b42318;
+  --color-line: #c5d9cc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #d8f0e3 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #cfe8da 0%, transparent 50%),
+    linear-gradient(180deg, #f7fcf9 0%, #eef6f1 40%, #e6f1ea 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(12, 31, 23, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 31, 23, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-rise-delay-1 {
+  animation: rise-in 0.55s ease-out 0.08s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.55s ease-out 0.16s both;
+}
+
+.animate-rise-delay-3 {
+  animation: rise-in 0.55s ease-out 0.24s both;
+}
+
+.status-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}

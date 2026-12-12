@@ -26,13 +26,14 @@ from src.compose.pulse import (
     ThemeShortageError,
     compose_pulse,
 )
-from src.config import DEFAULT_CONFIG, PROJECT_ROOT
+from src.config import DEFAULT_CONFIG, PROJECT_ROOT, ConfigError, with_lookback
 from src.deliver.deliver import (
     deliver_pulse,
     delivery_public_dict,
     write_delivery_receipt,
 )
 from src.deliver.mcp_client import McpError
+from src.envload import load_dotenv
 from src.ingest.importer import load_reviews
 from src.models import Quote, ThemeSummary, WeeklyPulse
 from src.sanitize.sanitize import sanitize_reviews
@@ -95,10 +96,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     args = _build_parser().parse_args(argv)
-    config = DEFAULT_CONFIG
-    if args.lookback_weeks is not None:
-        config = replace(config, lookback_weeks=args.lookback_weeks)
+    try:
+        config = with_lookback(DEFAULT_CONFIG, args.lookback_weeks)
+    except ConfigError as exc:
+        print(f"error: config: {exc}", file=sys.stderr)
+        return 1
     if args.gmail_to:
         config = replace(config, gmail_to=args.gmail_to)
 

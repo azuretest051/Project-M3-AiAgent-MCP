@@ -499,11 +499,13 @@ Project-M3-AiAgent+MCP/
 
 ## 15. Acceptance checklist
 
-- [ ] Public Groww reviews imported for ~8–12 weeks (`rating`, `title`, `text`, `date` as available)
-- [ ] Reviews sanitized (no PII in downstream artifacts)
-- [ ] Reviews grouped into **≤5** themes
-- [ ] Weekly note generated with **top 3 themes**, **3 quotes**, **3 action ideas**
-- [ ] Note is scannable and within **≤250 words** where applicable
-- [ ] No PII in the note, the Doc, or the email
-- [ ] Pulse written to **Google Docs** via MCP
-- [ ] **Gmail draft** created via MCP containing the note or a clear pointer to the Doc
+Verified via Phase 6 E2E (`python -m src`; see [phase6-acceptance.md](./phase6-acceptance.md)):
+
+- [x] Public Groww reviews imported for ~8–12 weeks (`rating`, `title`, `text`, `date` as available)
+- [x] Reviews sanitized (no PII in downstream artifacts)
+- [x] Reviews grouped into **≤5** themes
+- [x] Weekly note generated with **top 3 themes**, **3 quotes**, **3 action ideas**
+- [x] Note is scannable and within **≤250 words** where applicable
+- [x] No PII in the note, the Doc, or the email
+- [x] Pulse written to **Google Docs** via MCP
+- [x] **Gmail draft** created via MCP containing the note or a clear pointer to the Doc

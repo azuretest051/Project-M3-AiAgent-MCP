@@ -21,6 +21,7 @@ Pulse contents: **top 3 themes**, **3 verbatim quotes**, **3 action ideas** (≤
 ```text
 Docs/                 # problem, architecture, plan, eval
 data/reviews/         # public exports (see README there)
+frontend/             # React UI (Vercel) → MCP backend
 src/
   config.py           # defaults
   models.py           # shared types
@@ -32,6 +33,19 @@ src/
 templates/            # weekly pulse template
 output/               # local pulse artifacts
 ```
+
+## Frontend (Vercel)
+
+UI for the weekly pulse + MCP status / Docs+Gmail publish. Stitch-ready design tokens.
+
+```bash
+cd frontend
+cp .env.example .env   # set MCP_API_KEY for publish
+npm install
+npm run dev            # http://localhost:5173
+```
+
+Production MCP backend: https://mcpserver01.vercel.app — see [frontend/README.md](frontend/README.md).
 
 ## Configuration defaults
 
@@ -60,6 +74,27 @@ Public-style synthetic export for plumbing:
 Replace with a real **public** export before production runs. See `data/reviews/README.md`. Do **not** scrape behind store logins.
 
 ## How to run
+
+### Phase 6 — End-to-end (recommended)
+
+Single path: ingest → sanitize → cluster → compose → PII gate → Docs + Gmail draft via MCP.
+
+```bash
+pip install -r requirements.txt
+# copy .env.example → .env ; set GROQ_API_KEY (optional), MCP_HTTP_URL, MCP_API_KEY, GROWW_MCP_INVOKE
+
+# Deterministic dry-run (no live Google; writes acceptance evidence under output/)
+python -m src data/reviews/sample_groww_reviews.csv --as-of 2026-12-11 --dry-run --deterministic
+
+# Live MCP (Vercel) — requires MCP_HTTP_URL + MCP_API_KEY + GROWW_MCP_INVOKE
+python -m src data/reviews/sample_groww_reviews.csv --as-of 2026-12-11 --deterministic
+```
+
+Artifacts: `output/pulse-*.md`, `output/delivery-*.json`, `output/acceptance-*.{json,md}`.
+
+See [Docs/final-deployment.md](Docs/final-deployment.md) · [Docs/limitations.md](Docs/limitations.md) · [Docs/mcp-tools.md](Docs/mcp-tools.md).
+
+### Stage-by-stage
 
 1. Put a public export under `data/reviews/` (or use the sample CSV).
 2. **Ingest (Phase 1)** — load export, print count / date range:
@@ -128,4 +163,4 @@ python -m src.deliver data/reviews/sample_groww_reviews.csv --as-of 2026-12-11 -
 - **Phase 3** — Cluster complete (`python -m src.cluster`)
 - **Phase 4** — Compose complete (`python -m src.compose` → `output/pulse-*.md`)
 - **Phase 5** — Deliver complete (`python -m src.deliver`; MCP-first; optional Groq `openai/gpt-oss-120b` orchestration)
-- **Phase 6** — Hardening next (E2E + acceptance)
+- **Phase 6** — Hardening complete (`python -m src` E2E; config validation; PII gate; acceptance evidence; [limitations](Docs/limitations.md))

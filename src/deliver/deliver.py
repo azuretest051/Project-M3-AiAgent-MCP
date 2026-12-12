@@ -19,6 +19,7 @@ from src.deliver.mcp_client import (
     build_mcp_client,
     dump_recorded_calls,
 )
+from src.harden.pii_gate import PiiGateError, assert_pulse_pii_free
 from src.models import DeliveryResult, WeeklyPulse
 
 
@@ -65,6 +66,25 @@ def deliver_pulse(
     pulse_path = Path(local_pulse_path) if local_pulse_path else None
     if pulse_path is not None:
         stats.local_pulse_path = str(pulse_path)
+
+    # Phase 6 — refuse publish when residual PII-like patterns remain.
+    try:
+        assert_pulse_pii_free(pulse)
+    except PiiGateError as exc:
+        stats.errors = [f"pii_gate: {exc}"]
+        stats.status = "failed"
+        return (
+            DeliveryResult(
+                doc_id=None,
+                doc_url=None,
+                draft_id=None,
+                recipient=cfg.gmail_to,
+                status="failed",
+                errors=list(stats.errors),
+                local_pulse_path=stats.local_pulse_path,
+            ),
+            stats,
+        )
 
     groq_enabled = _resolve_use_groq(use_groq)
     if groq_enabled:
